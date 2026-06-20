@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: collector-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: 1
+      compression-type: snappy
+      batch-size: 16384
+      linger-ms: 10
+      properties:
+        enable.idempotence: true
+
+server:
+  port: 8081
+
+teller:
+  collector:
+    topics:
+      menu_click: teller-menu-clicks
+      transaction: teller-transactions
+      menu_jump: teller-menu-jumps
+    rate-limit-per-teller: 50
+    max-batch-size: 500
+
+logging:
+  level:
+    com.bank.teller: INFO
+    org.springframework.kafka: WARN

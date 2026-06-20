@@ -1,0 +1,47 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# Maven
+!/.mvn
+**/.mvn/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+.npm/
+
+# Docker
+docker-data/
+
+# Kafka Streams state
+/tmp/kafka-streams/
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Stray Windows npm cache path (literal backslash dirs)
+D:*
